@@ -1,0 +1,2109 @@
+// Make sure all static graphics are in a function, and in the cornrer. If you could, include the width and height of your graphic. That will make it easier for me to put it in the image loader
+/**
++++ MAIN TODO +++
+I need to do scenes + import images + import buttons + car shop
+
+make buttons in shop actually work
+
+
+Key: - needs to be done, ? somebodies doing it, @ it's done
+
+
+LIST OF SPRITES: (all bird's eye-view)
+Bush
+Tree
+Lampost
+@Traffic Cone
+Sidewalks (I got this)
+Mailbox
+@Pine trees
+50x50 present
+Speedometer background with 80mph max
+
+
+Icons all 50x50 px
+settings icon
+trophy icon
+Kinda rotated present icon (for leading you to the right house)
+Oil can
+Wrench
+Tire
+Sparkles (magically fix everything)
+Crowbar
+Back arrow (fancy)
+
+
+William Ike OR Elliewolf:
+Ferrari (prolly spelt that wrong)
+@Jeep Wrangler
+Maybe a Hummer for the final car to unlock XD
+@300x300 to 400x400 Arctic Fox
+
+
+
+
+-- Large present animation (for when you deliver a good present, squeezing and jumping) [Axotl]
+
+?- Plate of cookies
+
+20x20 cookie
+
+- The Big dude himself, animated with dif states: walking, carrying smt, getting in car, throwing. Idk, we might not even need him to get out, but it would help if he did get out to deliver presents. Speaking of that, he should just throw them at the chimney and get back in the car. He would be pretty small, like 100x100. Save this for later, bc he is not THAT neccesary
+
+?---- Map making [MageeBrain, ubble, orange, Axolotl, the Gael]
+
+@almostdone--- Speedometer image
+
+?- Reindeer (optional, save for later)
+
+----- Repair shop [me]
+
+--- List of things Santa has damaged (shows up at the end of the game) [me]
+
+- Elf eating a cookie animation (possibly not)
+
+- Custom font (probably not though)
+
+
+
+- Backgrounds for these are probably optional. Meaning, we'll work on these once the actual 
+game graphics and mechanics are done. 
+
+**The pages themselves will be made by me or Vortex**
+
+
+- How page, animated snow, and pine trees swaying in background, side-view
+
+- Menu: controls, lag, fancy graphics, animations toggles. Background: peaceful snowman 
+scene
+
+- Win scene: warm fire, santa holding up paper, reading list of things he crashed into
+
+- Repair: Choose to fix front or back, plus upgrades background: gears, tools, etc, no snow
+
+- Car dealer: Dif panels of cars to choose from. Stats displayed for the selected one. idk background. Maybe no background, just a bit of darkeness
+
+- Credits: snowflakes falling, foggy misty-ness. Maybe an arctic fox in the snow?
+
+**/
+
+/**
+ * 
+ * @Judges {
+ * I definatly recomend reading our comments, there are some
+ * interesting tidbits in the code :P
+ * }
+ * 
+**/
+
+
+/**\ Log \**/
+/**
+ * 
+ * 11/25 started rect-circle collision (bit of trig math)
+ * 11/26 Made some collision and torque logic. Made car hitbox
+ * 11/27 a little skidding logic
+ * 11/28 turned everything into vector and OOP
+ * 11/29 added world objects
+ * 
+ * 11/1 Commenting
+ * 11/2 Commenting, house logic
+ * 
+ * 11/5 Effecinecy (went from 20fps to 60fps)
+**/
+
+// Buncha jshints (take this away and see how wholly incopetent Oh Noes is)
+
+// jshint ignore: start
+// jshint esnext: true
+// jshint latdef: true
+
+// {
+
+function antirect (x, y, w, h, r) {
+    noFill();
+    strokeWeight(w);
+    rect(x, y, width, height, r);
+}
+
+// } Anti-rect
+
+// {
+
+function loading (cur, ttl) {
+    cur = constrain(cur, 0, ttl);
+    var start = -90;
+    var stop = (cur / ttl) * 360;
+    var prc = floor(cur / ttl * 100);
+    
+    var clr = lerpColor(color(255, 0, 0), color(13, 255, 0), prc / 100);
+    stroke(clr);
+    noFill();
+    strokeWeight(15);
+    arc(width / 2, height / 2, width / 1.1, height / 1.1, start, stop - 90);
+    fill(255);
+    textSize(50);
+    text(prc + "%", 300, 530);
+}
+
+
+// } Loading animation
+
+// {
+
+// I can't use the image loader for this one since it will be covering up the image loader.
+// Instead, I'll just get the image with an IIF, which is the next best option
+
+var Logo = (function () {
+
+    background(7, 7, 56);
+    //moves hole thing
+    translate(88,108);
+    scale(0.75);
+    
+    //why
+    pushMatrix();
+    translate(26, 12);
+    
+    //main thing going around
+    pushMatrix();
+    fill(7, 7, 56);
+    strokeWeight(8);
+    stroke(255, 255, 255);
+    beginShape();
+    vertex(118,90);
+    bezierVertex(165,50,302,19,424,91);
+    bezierVertex(426,196,419,226,409,263);
+    vertex(438, 263);
+    vertex(436, 349);
+    vertex(419, 371);
+    vertex(364, 360);
+    bezierVertex(342,388,312,426,274,449);
+    bezierVertex(237,437,186,400,165,360);
+    vertex(100, 371);
+    vertex(77, 347);
+    vertex(91, 299);
+    vertex(84, 300);
+    vertex(85, 263);
+    vertex(133, 262);
+    bezierVertex(124,241,105,184,117,91);
+    endShape();
+    popMatrix();
+    
+    //big blue thing behind fox
+    pushMatrix();
+    translate(-28,-58);
+    scale(1.04);
+    fill(69, 167, 232);
+    noStroke();
+    beginShape();
+    vertex(172,164);
+    bezierVertex(231,133,319,128,404,159);
+    bezierVertex(409,164,408,181,402,196);
+    vertex(378,168);
+    vertex(366,183);
+    vertex(353,165);
+    vertex(306,232);
+    vertex(269,208);
+    vertex(205,291);
+    vertex(190,280);
+    vertex(186,293);
+    bezierVertex(170,262,163,228,168,187);
+    vertex(197,161);
+    vertex(171,165);
+    endShape();
+    
+    //shade of the big blue thin behind for
+    fill(12, 110, 196);
+    beginShape();
+    vertex(377,168);
+    bezierVertex(359,158,319,153,276,153);
+    bezierVertex(241,155,216,162,185,178);
+    vertex(186,182);
+    vertex(215,175);
+    bezierVertex(197,185,190,207,190,258);
+    vertex(205,268);
+    vertex(269,207);
+    vertex(306,233);
+    vertex(353,166);
+    vertex(365,183);
+    vertex(377,169);
+    endShape();
+    popMatrix();
+    
+    //curv at top
+    translate(-26,-13);
+    noFill();
+    strokeWeight(3);
+    stroke(109, 169, 232);
+    beginShape();
+    vertex(227,95);
+    bezierVertex(247,85,315,81,373,96);
+    endShape();
+    
+    //right blue corner thing
+    pushMatrix();
+    translate(2,-2);
+    fill(69, 167, 232);
+    strokeWeight(0.01);
+    stroke(58, 141, 230);
+    beginShape();
+    vertex(395,364);
+    bezierVertex(406,363,423,366,436,370);
+    bezierVertex(439,362,447,357,448,357);
+    vertex(449,360);
+    vertex(438,376);
+    bezierVertex(405,368,391,364,394,366);
+    endShape();
+    popMatrix();
+    
+    //left corner blue thing
+    pushMatrix();
+    translate(566,-2);
+    scale(-1, 1);
+    fill(69, 167, 232);
+    strokeWeight(0.01);
+    stroke(69, 167, 232);
+    beginShape();
+    vertex(390,364);
+    bezierVertex(406,363,429,365,436,370);
+    bezierVertex(439,364,444,357,448,358);
+    vertex(449,360);
+    vertex(438,376);
+    bezierVertex(405,368,391,364,394,366);
+    endShape();
+    popMatrix();
+    
+    // U thing at bottom
+    noFill();
+    strokeWeight(3);
+    beginShape();
+    vertex(206,365);
+    bezierVertex(220,389,246,420,298,444);
+    bezierVertex(311,438,350,407,379,365);
+    endShape();
+    
+    //big blue thing at bottom
+    beginShape();
+    strokeWeight(1);
+    fill(69, 167, 232);
+    vertex(226,370);
+    bezierVertex(235,383,261,410,298,428);
+    bezierVertex(310,422,338,399,362,371);
+    bezierVertex(338,388,323,404,297,407);
+    bezierVertex(279,405,249,389,226,370);
+    endShape();
+    
+    
+    //TEAM ARCTIC FOX Presents text
+    fill(255, 255, 255);
+    textSize(63);
+    text("Λ R ᄃ Ƭ I ᄃ",117, 344);
+    
+    textSize(26);
+    text("『 Ƒ Ө X 』",224, 376);
+    
+    textSize(66);
+    text("TEAM", 197, 41);
+    
+    textSize(47);
+    text("Presents",205, 511);
+    
+    //shading on ARCTIC
+    noStroke();
+    fill(184, 184, 184);
+    rect(181, 327, 5, 17);
+    rect(211.06, 332, 5, 12);
+    rect(330, 327, 5, 17);
+    rect(377, 327, 5, 17);
+    rect(417, 318, 3, 17);
+    rect(418, 332, 17, 3);
+    rect(250, 318, 3, 17);
+    rect(250, 332, 17, 3);
+    rotate(18);
+    rect(219, 269, 5, 21);
+    rotate(52);
+    rect(355, -29, 21, 5);
+    popMatrix();
+    popMatrix();
+    
+    //out line of foxes head
+    translate(-3,0);
+    fill(7, 7, 56);
+    stroke(255, 255, 255);
+    strokeWeight(4);
+    beginShape();
+    vertex(299,65);
+    bezierVertex(295,74,280,95,286,125);
+    bezierVertex(283,125,266,126,234,134);
+    bezierVertex(235,140,232,150,218,163);
+    bezierVertex(207,173,193,181,156,182);
+    bezierVertex(147,188,147,203,148,207);
+    bezierVertex(156,222,180,233,191,238);
+    vertex(191,228);
+    bezierVertex(202,230,210,231,226,241);
+    bezierVertex(233,245,242,263,239,291);
+    vertex(416,293);
+    vertex(429,227);
+    bezierVertex(427,208,412,189,410,187);
+    vertex(429,195);
+    bezierVertex(412,171,384,152,344,140);
+    bezierVertex(347,130,343,120,334,97);
+    bezierVertex(329,87,327,71,327,66);
+    bezierVertex(321,66,314,70,311,88);
+    bezierVertex(307,69,303,65,298,64);
+    endShape();
+    
+    //covering lines
+    noStroke();
+    rect(236, 289, 186, 6);
+    rect(414, 222, 17, 67);
+    
+    //lightning looking stripe on head
+    translate(39,14);
+    scale(0.95);
+    fill(255, 255, 255);
+    stroke(255, 255, 255);
+    strokeWeight(1);
+    beginShape();
+    vertex(319,175);
+    bezierVertex(337,184,368,217,376,248);
+    bezierVertex(361,229,352,226,351,226);
+    bezierVertex(355,248,356,283,355,285);
+    vertex(362,285);
+    bezierVertex(364,271,361,247,361,247);
+    bezierVertex(370,249,384,266,386,271);
+    bezierVertex(386,251,378,222,356,197);
+    bezierVertex(347,186,328,176,318,174);
+    endShape();
+    
+    //ear
+    translate(-20,-8);
+    beginShape();
+    vertex(315,82);
+    bezierVertex(313,95,310,109,312,130);
+    bezierVertex(316,127,320,114,318,95);
+    bezierVertex(321,127,324,136,331,144);
+    bezierVertex(335,127,331,118,316,82);
+    endShape();
+    
+    //face
+    translate(-5,4);
+    beginShape();
+    vertex(242,148);
+    bezierVertex(255,148,268,148,279,161);
+    bezierVertex(284,169,280,180,256,190);
+    bezierVertex(255,194,280,186,318,205);
+    bezierVertex(329,210,352,222,354,248);
+    bezierVertex(347,240,332,236,333,235);
+    bezierVertex(338,242,341,252,340,270);
+    bezierVertex(334,263,310,255,310,256);
+    bezierVertex(321,265,327,270,328,287);
+    vertex(294,287);
+    bezierVertex(288,272,285,262,273,251);
+    bezierVertex(285,252,295,260,295,260);
+    bezierVertex(295,248,260,231,236,224);
+    bezierVertex(219,218,179,217,181,216);
+    vertex(199,211);
+    vertex(165,210);
+    bezierVertex(161,204,160,192,165,192);
+    vertex(171,195);
+    vertex(175,191);
+    vertex(178,192);
+    vertex(180,194);
+    vertex(185,192);
+    vertex(188,189);
+    bezierVertex(211,183,239,160,250,153);
+    vertex(242,148);
+    endShape();
+    
+    //eye ball
+    pushMatrix();
+    translate(-5,-20);
+    fill(0, 0, 0);
+    beginShape();
+    vertex(264,189);
+    vertex(255,188);
+    bezierVertex(250,187,242,191,236,198);
+    bezierVertex(242,198,248,202,255,200);
+    bezierVertex(260,197,262,191,262,192);
+    vertex(270,191);
+    vertex(263,189);
+    endShape();
+    popMatrix();
+    
+    //shadeing on face
+    translate(-11,-33);
+    scale(1.05);
+    fill(214, 214, 214);
+    stroke(214, 214, 214);
+    beginShape();
+    vertex(256,212);
+    bezierVertex(266,213,277,213,294,217);
+    bezierVertex(301,220,313,225,328,234);
+    bezierVertex(337,239,342,246,347,259);
+    bezierVertex(349,269,349,268,347,267);
+    bezierVertex(341,262,335,258,330,257);
+    bezierVertex(334,268,335,280,335,289);
+    bezierVertex(330,285,321,279,308,276);
+    bezierVertex(314,282,319,286,321,292);
+    bezierVertex(324,305,323,305,322,304);
+    vertex(307,304);
+    bezierVertex(309,292,302,278,289,262);
+    bezierVertex(295,259,308,262,324,271);
+    bezierVertex(314,258,292,241,234,224);
+    bezierVertex(245,220,257,211,258,211);
+    endShape();
+    
+    resetMatrix();
+    
+    return get();
+
+
+}) ();
+
+
+// } Logo by William Ike
+
+// {
+
+var frameCountSinceUpdate = 0;
+var lastUpdate = millis();
+var currentFps = 60;
+
+function findFPS () {
+    frameCountSinceUpdate ++;
+    var now = millis();
+    if (now - lastUpdate >= 1000) {
+        currentFps = frameCountSinceUpdate;
+        frameCountSinceUpdate = 0;
+        lastUpdate = now;
+    }
+    
+    return Number(currentFps);
+}
+
+// } FPS function
+
+// {
+
+/**
+ * IVector class (replacment and superior to PVector)
+ * 2 parameters (x, y), points on a 2D plane
+ * 13 functions:
+ * @add: v.add(V) -- adds one vector to another, returns a vector
+ * @sub: v.sub(V) -- subtracts a vector from another, returns a vector
+ * @mult: v.mult(N) -- multiplies a vector by a scalar, returns a vector
+ * @multVec: v.multVec(V) -- multiply a vector by another, return a vector
+ * @divVec: v.devVec(V) -- inverse of multVev
+ * @dot: v.do(V) -- find the dot of two vectors, returns a scalar
+ * @div: v.div(N) -- divide a vector by a number, returns a vector
+ * @mag: v.mag() -- returns the magnitude of a vector in a scalar
+ * @norm: v.norm() -- normalizes a vector, ie keeps the direction but shanges the length to 1
+ * @limit: v.limit(max) -- limits a vector's length
+ * @clone: v.clone() -- used for computing when the original variable must keep it's properties
+ * @rot: v.rot(angle) -- rotate a vector
+ * @rotAround: v.rotAround(pivot, angle) -- rotate around a vector or object at a certain angle
+ * @chaining: IVectors can chain, ie v.clone().add(V).mult(N) is perfectly fine
+ * @cross: helpful for physics. Still looking into the mysteries behind this function
+ * 
+ * 
+**/
+// Version 1.1
+const IVector = (function () {
+
+    function IVector (x, y) {
+        this.x = x || 0;
+        this.y = y || 0;
+    };
+    
+    IVector.prototype.add = function (v) { this.x += v.x; this.y += v.y; return this; };
+    IVector.prototype.sub = function (v) { this.x -= v.x; this.y -= v.y; return this; };
+    IVector.prototype.mult = function (n) { this.x *= n; this.y *= n; return this; };
+    IVector.prototype.multVec = function (v) { this.x *= v.x; this.y *= v.y; return this; };
+    IVector.prototype.divVec = function (v) { this.x /= v.x; this.y /= v.y; return this; };
+    IVector.prototype.dot = function (v) { return this.x * v.x + this.y * v.y; };
+    IVector.prototype.div = function (n) { if (n !== 0) { this.x /= n; this.y /= n; } return this; };
+    IVector.prototype.mag = function () { return Math.sqrt(this.x * this.x + this.y * this.y); };
+    IVector.prototype.norm = function () { 
+        const mag = this.mag();
+        if (mag !== 0) { 
+            this.x /= mag; this.y /= mag;
+        }
+        return this;
+    };
+    IVector.prototype.limit = function (max) { 
+        const mag = this.mag();
+        if (mag > max && mag !== 0) {
+            this.x = (this.x / mag) * max;
+            this.y = (this.y / mag) * max;
+        }
+        return this;
+    };
+    IVector.prototype.clone = function () { return new IVector(this.x, this.y); };
+    IVector.prototype.toString = function () { return "(" + this.x + ", " + this.y + ")"; };
+    IVector.prototype.rot = function (a) {
+        const c = cos(a), s = sin(a);
+        const x = this.x;
+        this.x = x * c - this.y * s;
+        this.y = x * s + this.y * c;
+        return this;
+    };
+    IVector.prototype.rotAround = function (pivot, a) {
+        const c = cos(a), s = sin(a);
+        const dx = this.x - pivot.x, dy = this.y - pivot.y;
+        this.x = pivot.x + dx * c - dy * s;
+        this.y = pivot.y + dx * s + dy * c;
+        return this;
+    };
+    IVector.prototype.cross = function (v) { return this.x * v.y - this.y * v.x; };
+    return IVector;
+}) ();
+// IVector stands for Index Vector, like using i in for loops
+function IV (x, y) { return new IVector (x, y); }
+
+// } Vector constructor
+
+// {
+
+var scene = "load";
+
+var keys = {};
+
+rectMode(CENTER);
+textAlign(CENTER, CENTER);
+
+var arialBold = createFont("Arial Bold Italic");
+textFont(arialBold);
+
+function Text (txt, x, y, size) {
+    textSize(size)
+    text(txt, x, y);
+}
+
+angleMode = "degrees";
+
+var click = false;
+
+// } Random vars that can't go anywhere else
+
+// {
+
+var transitions = [], buttons = [];
+
+var Transition = function (scene) {
+    this.scene = scene;
+    this.radius = 1;
+    this.speed = 30; 
+    this.dead = false; // for splicing
+};
+
+Transition.prototype.display = function() {
+    rectMode(CENTER);
+    stroke(0);
+    antirect(width / 2, height / 2, this.radius, this.radius, this.radius);
+};
+
+Transition.prototype.update = function() {
+    this.radius += this.speed;
+    
+    let screenRad = 600;
+    
+    //switch the scene under the cover of darkness
+    // Clear butons
+    if (this.radius >= screenRad) {
+        buttons.length = 0;
+        scene = this.scene;
+        this.speed = -this.speed; 
+    }
+    
+    //since the radius starts at 1, this is only true if it shrunk
+    if (this.radius <= 0) {
+        this.radius = 0;
+        this.dead = true;
+    }
+};
+
+Transition.prototype.run = function() {
+    this.display();
+    this.update();
+};
+
+// Helper
+function tran (scene) {
+    transitions.push(new Transition (scene));
+}
+
+
+//} Transition (need to comment)
+
+// {
+
+// The button constructor
+function Button(config) {
+    // The coordinates of the button
+    this.x = config.x || width / 2;
+    this.y = config.y || height / 2;
+    
+    // The dimensions of the button
+    this.w = config.w || 100;
+    this.h = (config.type === 'rectangle' ? config.h : config.w) || 50;
+    
+    // The offeset on the width and height of the button
+    this.wOffset = 0;
+    this.hOffset = 0;
+    
+    // Are the shiny bars shinning(?) :P
+    this.isShining = false;
+    
+    // How far through the button are the shiny bars
+    this.shine = 0;
+    
+    // The offeset of the text (on the x-axis)
+    this.textOffset = 0;
+    
+    // What the text on the button is
+    this.text = config.text || "";
+    
+    // What type of button is it (rectangle, circle)
+    this.type = config.type || "rectangle";
+    
+    // What to do when the button is clicked
+    this.onClick = config.onClick || [];
+    
+    // If the clicked animation has been started
+    this.squish = false;
+    
+    // Unique serial code to tell them all apart
+    this.code = Math.random();
+    
+}
+
+Button.prototype.display = function() {
+    var mouseOverCondition = this.type === 'rectangle' ? mouseX > this.x - this.w / 2 && mouseX < this.x + this.w / 2 && mouseY > this.y - this.h / 2 && mouseY < this.y + this.h / 2 : dist(mouseX, mouseY, this.x, this.y) <= this.w / 2;
+    
+    // Checks if the mouse is over the button
+    if(mouseOverCondition) {
+        // Checks if the mouse has been clicked
+        if(click) this.squish = true;
+        
+        // Runs the squish animation
+        if(this.squish) {
+            // Checks if the button is squished yet
+            if(floor(this.hOffset) <= -this.h / 6) {
+                // "Un-squishes" the button
+                this.hOffset = lerp(this.hOffset, this.h / 10, 0.5);
+                
+                // Runs whatever is supposed to be run when the button is clicked
+                if (typeof this.onClick === 'function' ) this.onClick();
+                // If it's not a function, change the scene
+                else tran(this.text.toLowerCase())
+                
+                // Stops the animation
+                this.squish = false;
+                
+            }
+            
+            // Squishes the button
+            else this.hOffset = lerp(this.hOffset, -this.h / 6, 0.5);
+            
+        } else {
+            // Smoothly grows the button
+            this.wOffset = lerp(this.wOffset, this.w / 10, 0.4);
+            this.hOffset = lerp(this.hOffset, this.h / 10, 0.4);
+            
+        }
+        
+        // Re-centers the text smoothly
+        this.textOffset = lerp(this.textOffset, 0, 0.4);
+        
+        // Makes the button shine
+        this.isShining = true;
+        
+    } else {
+        // Smoothly shrinks the button
+        this.wOffset = lerp(this.wOffset, 0, 0.4);
+        this.hOffset = lerp(this.hOffset, 0, 0.4);
+        
+        // Smoothly moves the text left and right
+        this.textOffset = lerp(this.textOffset, sin(frameCount * 2) * 8, 0.2);
+        
+    }
+    
+    // Draws the rectangluar button
+    if(this.type === 'rectangle') {
+        // Draws the button
+        fill(120, 150, 190);
+        stroke(90, 120, 150);
+        strokeWeight(10);
+        
+        rect(this.x, this.y, this.w + this.wOffset, this.h + this.hOffset, 8);
+        
+        // Draw the shine bar moving diagonally
+        if (this.isShining) {
+            // Moves the shine
+            this.shine += 2;
+            
+            // Resets the shiny bars if it goes off the button and the mouse is still hovering over the button
+            if (this.shine > this.w + this.h * 1.5 && ~~this.wOffset > 0) this.shine = 0;
+            
+            // The coordinates of the shiny bars
+            var shinyBar1 = {
+                x1: this.x - this.w / 2 + this.shine >= this.x + this.w / 2 ? this.x + this.w / 2 : this.x - this.w / 2 + this.shine,
+                y1: this.x - this.w / 2 + this.shine >= this.x + this.w / 2 ? this.y - this.h / 2 + this.shine - this.w : this.y - this.h / 2,
+                
+                x2: this.y - this.h / 2 + this.shine >= this.y + this.h / 2 ? this.x - this.w / 2 + this.shine - this.h : this.x - this.w / 2,
+                y2: this.y - this.h / 2 + this.shine >= this.y + this.h / 2 ? this.y + this.h / 2 : this.y - this.h / 2 + this.shine
+                
+            };
+            
+            var shinyBar2 = {
+                x1: this.x - (this.w + this.wOffset) / 2 + this.shine - this.w / 7 >= this.x + (this.w + this.wOffset) / 2 ? this.x + this.w / 2 : this.x - (this.w + this.wOffset) / 2 + this.shine - this.w / 7,
+                y1: this.x - (this.w + this.wOffset) / 2 + this.shine - this.w / 7 >= this.x + (this.w + this.wOffset) / 2 ? this.y - (this.h + this.hOffset) / 2 + this.shine - this.w / 7 - (this.w + this.wOffset) : this.y - (this.h + this.hOffset) / 2,
+                
+                x2: this.y - (this.h + this.hOffset) / 2 + this.shine - this.w / 7 >= this.y + (this.h + this.hOffset) / 2 ? this.x - (this.w + this.wOffset) / 2 + this.shine - this.w / 7 - (this.h + this.hOffset) : this.x - (this.w + this.wOffset) / 2,
+                y2: this.y - (this.h + this.hOffset) / 2 + this.shine - this.w / 7 >= this.y + (this.h + this.hOffset) / 2 ? this.y + (this.h + this.hOffset) / 2 : this.y - (this.h + this.hOffset) / 2 + this.shine - this.w / 7
+                
+            };
+            
+            // Draws the shiny bars
+            stroke(255, 255, 255, 200 - sq(this.shine - this.w) / 30);
+            
+            strokeWeight(this.w / 15);
+            line(shinyBar1.x1, shinyBar1.y1, shinyBar1.x2, shinyBar1.y2);
+            
+            strokeWeight(this.w / 20);
+            line(shinyBar2.x1, shinyBar2.y1, shinyBar2.x2, shinyBar2.y2);
+            
+        }
+        
+        // Re-draws the outline around the button to make the shiny bars look better
+        noFill();
+        stroke(90, 120, 150);
+        strokeWeight(10);
+        
+        rect(this.x, this.y, this.w + this.wOffset, this.h + this.hOffset, 8);
+        
+    }
+    
+    // Draws the circular button
+    else {
+        // Draws the button
+        fill(120, 150, 190);
+        stroke(90, 120, 150);
+        strokeWeight(10);
+        
+        ellipse(this.x, this.y, this.w + this.wOffset, this.h + this.hOffset);
+        
+        if(this.isShinning) {
+            // Moves the shine
+            this.shine += 2;
+            
+            // Resets the shiny bubble after it goes around and the mouse is still hovering over the button
+            if (this.shine > this.w + this.h * 1.5 && ~~this.wOffset > 0) this.shine = 0;
+            
+            // Draws the shiny bars
+            stroke(255, 255, 255, 200 - sq(this.shine - this.w) / 30);
+            strokeWeight(20);
+            
+            ellipse(this.x, this.y, this.w, this.h);
+            
+        }
+        
+    }
+    
+    // The text on the button
+    textSize((this.w + this.wOffset) / this.text.length);
+    fill(50);
+    
+    text(this.text, this.x + this.textOffset, this.y);
+    
+};
+
+function btn (config) {
+    var unique = true;
+    
+    // Sort through the buttons and see if it already exists
+    for (var i = 0; i < buttons.length; i ++) {
+        if (config.x === buttons[i].x && config.y === buttons[i].y) unique = false;
+    }
+    if (unique) buttons.push(new Button (config));
+}
+
+// } Buttons by @Vortex
+
+// {
+
+// } Team made graphics
+
+// {
+
+let imgs = {
+    empty100x100: {
+        w: 100,
+        h: 100,
+        d: function() {
+            // nothing
+        },
+    },
+};
+
+// } Images
+
+// {
+
+function tiltedRect (x, y, w, h, r) {
+    pushMatrix();
+    translate(x, y);
+    rotate(r);
+    rectMode(CENTER);
+    rect(0, 0, w, h);
+    popMatrix();
+    
+}
+
+function tiltedImage (img, x, y, r, w, h) {
+    pushMatrix();
+    translate(x, y);
+    rotate(r);
+    imageMode(CENTER);
+    image(img, 0, 0, w, h);
+    popMatrix();
+    
+}
+
+function circle (x, y, radius) {
+    pushMatrix();
+    translate(x, y);
+    ellipse(0, 0, radius * 2, radius * 2);
+    popMatrix();
+}
+
+// } Titlted image function
+
+// {
+
+
+var Camera = (function(){
+    var _Camera = function () {
+        this.x = 0;
+        this.y = 0;
+        this.moveSpeed = 0.4;
+        
+        this.r = 180;
+        this.rSpeed = 0.03;
+        
+        
+        this.scale = 1;
+        this.newScale = 0;
+        this.scaleSpeed = 0.05;
+        this.scaleMax = 1.25;
+        this.scaleMin = 0.90;
+        
+        this.startLink = function () {
+            pushMatrix();
+        };
+        
+        this.endLink = function () {
+            popMatrix();
+        };
+        
+        this.follow = function (object) {
+            // Camera stuff.
+            
+            // Zooms out when the object starts speeding up
+            this.newScale = object.propVel * (this.scaleMax - this.scaleMin);
+            
+            // Larping... wait no-- LERPING!
+            
+            this.r = lerp(this.r, -object.angle - 90, this.rSpeed);
+            this.x = lerp(this.x, object.pos.x, this.moveSpeed);
+            this.y = lerp(this.y, object.pos.y, this.moveSpeed);
+            this.scale = lerp(this.scale, this.newScale, this.scaleSpeed);
+            
+            // Great. Now I'll be known as the camera LARPer.
+            
+            translate(width / 2, height / 2);
+            rotate(this.r);
+            scale(this.scaleMax - this.scale);
+            translate(-this.x, -this.y);
+            // Sigh
+        }
+        // Shake shake shake. Milkshake!
+        this.shake = function(intensity){
+            intensity = (intensity || 1) * 2;
+            this.x += random(-intensity, intensity);
+            this.y += random(-intensity, intensity);
+        };
+    }
+    return _Camera;
+})();
+
+var camera = new Camera();
+
+// } Camera
+
+// {
+
+function Car (config) {
+    // Default to Empty object if config is undefined or false
+    config = config || {};
+    
+    // Positions and velocity
+    this.pos = config.pos || IV(0, 0);
+    this.vel = IV(0, 0);
+    this.propVel = 0; // Proportional Velocity
+    
+    // Car angle and angle velocity
+    this.angle = config.angle || -5;
+    this.angleV = 0;
+    
+    // Bumper dimensions
+    this.bumperOffset = config.bumperOffset || 22;
+    this.bumperR = config.bumperR || 18; // Bumper Radius
+    this.width = config.width || 20;
+    
+    // Stats
+    this.bounce = config.bounce || 0.8;
+    this.turnSpeed = config.turnSpeed || 0.4;
+    this.accel = config.accel || 0.08;
+    this.speedLimit = config.speedLimit || 5;
+    this.torqueConst = 0.08;
+    this.sidegrip = config.sidegrip || 0.88;
+    this.mass = config.mass || 0.9;
+    this.backupSpeed = 0.5;
+    this.offRoad = config.offRoad || 1;
+    
+    // Friction on the road
+    this.friction = 1;
+    
+    // Sensor
+    this.onRoad = false;
+    
+    
+    // When it's a wide load...
+    this.entireRadius = max(this.bumperR + this.bumperOffset, this.width);
+    
+    // Damage sensors 
+    this.dmgFront = 15;
+    this.dmgBack = 15;
+    
+    // Delivery boolean
+    this.delivered = false;
+    
+    // Level
+    this.level = 1;
+    
+    // Speed for the speedometer
+    this.speed = 0;
+    
+    this.img = imgs[config.img];
+    
+    // Cookie
+    this.cookies = 0;
+}
+
+Car.prototype.getBumpers = function () {
+    
+    
+    // Find forward proportional to the car's rotation
+    var fwd = IV(1, 0).rot(this.angle);
+    
+    // Find front and back bumper position and return an IVector
+    var front = this.pos.clone().add(fwd.clone().mult(this.bumperOffset));
+    var back = this.pos.clone().sub(fwd.clone().mult(this.bumperOffset));
+    
+    // Put the positions in an array
+    return [front, back];
+};
+
+Car.prototype.update = function () {
+    
+    
+    // Again, find the forawrd
+    var fwd = new IVector(1, 0).rot(this.angle);
+    
+    // Skidding logic, for later
+    var right = new IVector(0, 1).rot(this.angle);
+    
+    
+    // Again, bumper positions
+    var back = this.pos.clone().sub(fwd.clone().mult(this.bumperOffset));
+    var front = this.pos.clone().add(fwd.clone().mult(this.bumperOffset));
+    
+    
+    // Steer car
+    if (keys[LEFT]) this.angleV -= this.turnSpeed;
+    if (keys[RIGHT]) this.angleV += this.turnSpeed;
+    if (keys[UP]) {
+        this.vel.add(fwd.clone().mult(this.accel));
+    }
+    if (keys[DOWN]) {
+        this.vel.sub(fwd.clone().mult(this.accel).mult(this.backupSpeed));
+    }
+    
+    // Forward and side speed
+    var fwdS = this.vel.dot(fwd) * 0.98;
+    var side = this.vel.dot(right) * this.sidegrip;
+
+    if (abs(side) > 1.5) {
+        // skid
+    }
+    
+    // Get out and push xD
+    this.vel = fwd.clone().mult(fwdS).add(right.clone().mult(side));
+    // Limit so you don't keep accelerating
+    this.vel.limit(this.speedLimit);
+    
+    // If driving not on a road (eg, in space xD) don't bother with friction
+    if (this.onRoad) {
+        this.vel.mult((this.friction * this.offRoad));
+    }
+    
+    // Slow done car. Also, the slower a car goes, the less it can turn. The last bit of logic helps with that.
+    this.angleV *= 0.35 * this.vel.clone().limit(2).mag();
+    
+    this.angle += this.angleV; // The angle in the sky... idk
+    
+    // Finally, add velocity to the position
+    this.pos.add(this.vel);
+    
+    // Find proportional velocity
+    this.propVel = this.vel.mag() / this.speedLimit;
+    
+    // Reset road check
+    this.onRoad = false;
+    
+    // Find damage
+    if (this.dmgFront < 1 || this.dmgBack < 1) {
+        println("Damaged: Get Fixed!");
+        // Pull up a button that you can go to the garage
+    }
+};
+
+Car.prototype.draw = function () {
+    var bumpers = this.getBumpers();
+    
+    
+    tiltedRect(this.pos.x, this.pos.y, this.bumperOffset * 2, this.width, this.angle);
+    
+    // Draw bumpers
+    fill(47, 255, 0); // Green front
+    circle(bumpers[0].x, bumpers[0].y, this.bumperR);
+    
+    fill(255, 0, 0); // Red back
+    circle(bumpers[1].x, bumpers[1].y, this.bumperR);
+    
+    /*
+    if (this.img) {
+        tiltedImage(this.img, this.pos.x, this.pos.y, this.bumperOffset * 2, this.width, this.angle);
+    }
+    */
+};
+
+Car.prototype.collideObstacle = function (that) {
+    
+    // FandB is a weird name...
+    var FandB = this.getBumpers();
+    
+    // Run through each bumper
+    for (var i = 0; i < FandB.length; i ++) {
+        var bumper = FandB[i];
+        
+        // Use the other guy's collision code to check for a hit and return world norm and overlap. You'll see it later
+        var hit = that.collideCircle(bumper, this.bumperR);
+        
+        // Only check if he hit you in the noggin...
+        if (hit) {
+            // Switch things up... (why is it called that?)
+            switch (that.type) {
+                case "rect":
+                    // Push the car out so he's not inside the object
+                    this.pos.add(hit.worldNorm.clone().mult(hit.overlap));
+                    // Dot basically means "how hard I was hit"
+                    var dot = this.vel.dot(hit.worldNorm);
+                    
+                    // Usually negative numbers
+                    if (dot < 0) {
+                        // Shake it up
+                        camera.shake(dot)
+                        
+                        // Bend mailboxes
+                        if (dot < -3.5) that.bent = true;
+                        
+                        // Bounce backwards
+                        this.vel.sub(hit.worldNorm.clone().mult((1 + this.bounce) * dot));
+                        
+                        // Torque logic. Basically, take how hard this was hit proportional to the current angle and push it a little more. Don't worry if you don't understand. I still don't really either (lol)
+                        var r = bumper.clone().sub(this.pos);
+                        var push = hit.worldNorm.clone().mult(-dot);
+                        this.angleV += r.cross(push) * this.torqueConst;
+                        
+                        // Damage sensors using yet another switch
+                        if (dot < -1) {
+                            switch (i) {
+                                case 0: 
+                                    this.dmgFront += dot;
+                                break;
+                                case 1:
+                                    this.dmgBack += dot;
+                                break;
+                            }
+                        }
+                    }
+                break;
+                default:
+                    // On the road again...
+                    this.onRoad = true; 
+                    this.friction = that.friction;
+                break;
+            }
+        }
+    }
+    
+};
+
+Car.prototype.showStats = function () {
+    this.speed = lerp(this.speed, this.vel.mag(), 0.01);
+    
+    var speed = "MPH: " + Math.round(this.speed * 10);
+    var damage = "\n Damage: " + round((this.dmgFront + this.dmgBack) / 2);
+    var f = findFPS();
+    var fps = "\nFPS: " + round(f);
+    
+    noStroke();
+    fill(0, 100);
+    rect(500, 505, 200, 100, 20);
+    fill(255);
+    Text(speed + damage + fps, 500, 500, 30);
+    
+}
+
+// } Car(pet)
+
+// {
+
+function Obstacle (config) {
+    config = config || {};
+    
+    // Positions, size and angle
+    this.pos = config.pos || IV(0, 0);
+    this.size = config.size || IV(1, 1);
+    this.angle = config.angle || 0;
+    
+    // Basically takes the a^2 + b^2 = c^2 and finds c. C is the "radius". This is used to calculate the distance between the car and the hitbox.
+    this.radius = sqrt(sq(this.size.x) + sq(this.size.y));
+    
+    this.type = "rect";
+    this.obsType = config.type || "house";
+    
+    // For mailboxes
+    this.bent = false;
+    
+    this.img = imgs[config.img];
+
+}
+
+Obstacle.prototype.draw = function () {
+    noStroke();
+    // PLACEHOLDER
+    switch (this.obsType) {
+        case "house":    
+            fill(255, 255, 0);
+        break;
+        case "mailbox":
+            fill(0, 0, 0);
+            if (this.bent) fill(255, 5, 5);
+        break;
+        case "bench":
+            fill(117, 81, 8);
+        case "building":
+            fill(130, 15, 148);
+        break;
+        case "shop":
+            fill(187, 255, 0);
+        break;
+    }
+    tiltedRect(this.pos.x, this.pos.y, this.size.x, this.size.y, this.angle);
+    /*
+    if (this.img) {
+        tiltedImage(this.img, this.pos.x, this.pos.y, this.bumperOffset * 2, this.width, this.angle);
+    }
+    */
+    
+};
+
+Obstacle.prototype.collideCircle = function (cPos, cr) {
+    // Takes the position of the circle and rotates according to the rectangle's angle. This is the circle's "local" position relative to a non-rotated rectangle
+    var local = cPos.clone().sub(this.pos).rot(-this.angle);
+    
+    // Basic rect to circle code, but with Vectors
+    var closest = IV(constrain(local.x, -this.size.x / 2, this.size.x / 2), constrain(local.y, -this.size.y / 2, this.size.y / 2));
+    
+    // Finds how far away circle is to edge of the rectangle
+    var diff = local.clone().sub(closest);
+    var distance = diff.mag();
+    
+    // If outside the rectangle, but touching it...
+    if (distance > 0 && distance <= cr) {
+        // Find overlap
+        var overlap = cr - distance;
+        
+        // Normalize (find arrow of diff, but with magnitude 1. This tells use where "diff" is pointing)
+        var localNorm = diff.norm();
+        
+        // Rotate localNorm to find where it is at relative to the un-rotated rectangle
+        var worldNorm = localNorm.rot(this.angle);
+        
+        // Returns the overlap and worldNorm for the circle to figure out
+        return { worldNorm: worldNorm, overlap: overlap };
+        
+        // If INSIDE the hitbox
+    } else if (distance === 0) {
+        // Calculate overlap
+        var overlapX = (this.size.x / 2) - abs(local.x);
+        var overlapY = (this.size.y / 2) - abs(local.y);
+        
+        // Boring local norm with length 1
+        var localNorm = IV(1, 0);
+        
+        // Find the easiest way to push out  
+        if (overlapX < overlapY ) {
+            // New overlap
+            var overlap = overlapX + cr;
+            
+            // No vertical push
+            localNorm.y = 0;
+            // Find which side to push out at
+            if (local.x < 0) localNorm.x = -1;
+            else localNorm.x = 1;
+        } else {
+            // Same thing but for y
+            var overlap = overlapY + cr;
+            
+            // no horizontal push
+            localNorm.x = 0;
+            
+            // Find which side is closer and push out
+            if (local.y < 0) localNorm.y = -1;
+            else localNorm.y = 1;
+        }
+        
+        // Return the world norm for the circle to figure out
+        var worldNorm = localNorm.rot(this.angle);
+        return { worldNorm: worldNorm, overlap: overlap };
+    }
+    // No collision
+    else return null;
+};
+
+// } Obstacles
+
+// {
+
+function House (config) {
+    config = config || {};
+    Obstacle.call(this, config);
+    
+    var chimneyConfig = config.chimney || {x: 15, y: 25};
+    
+    this.relChim = IV(chimneyConfig.x, chimneyConfig.y);
+    
+    this.chimney = this.relChim.clone().add(this.pos);
+    
+    this.takesPresents = true;
+    
+    this.isChosen = false;
+    
+    this.alreadyDelivered = null;
+    
+}
+
+House.constructor = House;
+House.prototype = Object.create(Obstacle.prototype);
+
+House.prototype.draw = function () {
+    // PLACEHOLDER
+    noStroke();
+    fill(221, 0, 255);
+    tiltedRect(this.pos.x, this.pos.y, this.size.x, this.size.y, this.angle);
+    fill(0);
+    circle(this.chimney.x, this.chimney.y, 20);
+    
+    /*
+    if (this.img) {
+        tiltedImage(this.img, this.pos.x, this.pos.y, this.bumperOffset * 2, this.width, this.angle);
+    }
+    */
+}
+
+
+House.prototype.trackHouse = function (car) {
+    // Find the angle (for like the tenth time today)
+    var ang = atan2(car.pos.y - this.pos.y, car.pos.x - this.pos.x);
+    // update position bc I don't have a good Ivector function for this (yet)
+    var pos = car.pos.clone();
+    pos.x -= cos(ang) * 200;
+    pos.y -= sin(ang) * 200;
+    
+    // If close enough, do some stuff
+    if (dist(this.pos.x, this.pos.y, car.pos.x, car.pos.y) <= 200) {
+        // Animation of delivery, re-assign house
+        car.level ++;
+        pos = this.pos;
+        this.alreadyDelivered = true;
+        findHouse(car, car.level);
+        this.isChosen = false;
+    }
+    
+    // Draw the beacon (not the bacon, although that is good too)
+    noStroke();
+    fill(255, 0, 0);
+    tiltedRect(pos.x, pos.y, 20, 10, ang);
+    noFill();
+    stroke(255, 0, 0);
+    strokeWeight(5);
+    ellipse(pos.x - cos(ang) * 15, pos.y - sin(ang) * 15, 20, 20);
+}
+
+
+// } Houses
+
+// {
+
+function Road (config) {
+    config = config || {};
+    
+    // Call me! (911) 911-9111. 
+    Obstacle.call(this, config);
+    this.friction = config.friction || 0.99;
+    this.type = config.type || "road";
+    
+    this.img = imgs[config.img];
+    
+}
+
+// Hmm, a road constructor
+Road.constructor = Road;
+Road.prototype = Object.create(Obstacle.prototype);
+
+Road.prototype.draw = function () {
+    // The ol' switcheroo
+    switch (this.type) {
+        case "road":
+            fill(130, 130, 130);
+        break;
+        case "gravel":
+            fill(166, 166, 166);
+        break;
+        case "grass":
+            fill(89, 255, 0);
+    }
+    tiltedRect(this.pos.x, this.pos.y, this.size.x, this.size.y, this.angle);
+    
+    /*
+    if (this.img) {
+        tiltedImage(this.img, this.pos.x, this.pos.y, this.bumperOffset * 2, this.width, this.angle);
+    }
+    */
+};
+
+Road.prototype.collideCircle = function (cPos, cr) {
+    // Local position relative to an un-rotated rect
+    var local = cPos.clone().sub(this.pos).rot(-this.angle);
+    
+    // Finds the closest
+    var closest = IV(constrain(local.x, -this.size.x / 2, this.size.x / 2), constrain(local.y, -this.size.y / 2, this.size.y / 2));
+    
+    // Find the distance
+    var diff = local.clone().sub(closest);
+    var distance = diff.mag();
+    
+    // Inside of finding overlap or all that junk, just return true if touching and false if not
+    return distance <= cr;
+};
+
+function Sidewalk (config) {
+    config = config || {};
+    
+    // P.S. don't call my last number.
+    Obstacle.call(this, config);
+    this.friction = config.friction || 0.89;
+    this.type = config.type || "road";
+}
+
+// Aha, a sidewalk constructor
+Sidewalk.constructor = Sidewalk;
+Sidewalk.prototype = Object.create(Road.prototype);
+
+Sidewalk.prototype.draw = function () {
+    stroke(107, 107, 107);
+    fill(143, 143, 143);
+    tiltedRect(this.pos.x, this.pos.y, this.size.x, this.size.y, this.angle);
+};
+
+// } Road(rage)
+
+// {
+
+function Circle (config) {
+    config = config || {};
+    
+    // Position, velcoity, and radius
+    this.pos = config.pos || IV(0, 0);
+    this.radius = config.radius || 10;
+    this.vel = IV(0, 0);
+    
+    // Bouncy boy
+    this.bounce = config.bounce || 0.8;
+    
+    // Meh. Mass. Boring
+    this.mass = config.mass || 0.2;
+    
+    // Duh.
+    this.type = "circle";
+    
+    this.img = imgs[config.img];
+    
+}
+
+Circle.prototype.update = function () {
+    // Pretty much just slow it down and add velcoity to position
+    this.vel.mult(0.98);
+    this.pos.add(this.vel);
+};
+
+Circle.prototype.draw = function () {
+    // PLACEHOLDER
+    noStroke();
+    fill(255, 125, 0);
+    circle(this.pos.x, this.pos.y, this.radius);
+    
+    /*
+    if (this.img) {
+        tiltedImage(this.img, this.pos.x, this.pos.y, this.bumperOffset * 2, this.width, this.angle);
+    }
+    */
+};
+
+Circle.prototype.collideCar = function (car) {
+    // Grab those bumpers
+    var bumpers = car.getBumpers();
+    
+    for (var i = 0; i < bumpers.length; i ++) {
+        var bumper = bumpers[i];
+        
+        // Differnce and distance between us...
+        var diff = this.pos.clone().sub(bumper);
+        var distance = diff.mag();
+        
+        // Smallest possible distance. Any less would be touching
+        var minDist = this.radius + car.bumperR;
+        
+        // If it actually is touching...
+        if (distance < minDist && distance > 0) {
+            // Find the norm (yet again)
+            var norm = diff.clone().norm();
+            
+            // And overlap (yet again...)
+            var overlap = minDist - distance;
+            
+            // Push itself out of car so it doesn't get stuck
+            this.pos.add(norm.clone().mult(overlap));
+            
+            // Find the relative velocity (finally, something new!)
+            var relativeVel = this.vel.clone().sub(car.vel);
+            
+            // Dot, dot, dot...
+            var dot = relativeVel.dot(norm);
+            
+            // Launch away
+            if (dot < 0) {
+                // Shake already
+                camera.shake(dot);
+                
+                // Massive dude
+                if (this.mass < 1) {
+                    // Bounce of
+                    this.vel.sub(norm.clone().mult((1 + this.bounce) * dot));
+                    // Slow down car a bit
+                    car.vel.sub(norm.clone().mult(dot * 0.01)); 
+                } else { // usually mass of > 1
+                    // Make the CAR bounce off this time
+                    car.vel.add(norm.clone().mult((1 + this.bounce) * dot));
+                    // If it's not too heavy, make it move just a smidge
+                    if (this.mass < 10) this.vel.sub(norm.clone().mult(dot * 0.05));
+                    
+                }
+                
+                if (dot < -1 && this.mass > 1) {
+                    switch (i) {
+                        case 0: 
+                            car.dmgFront += dot;
+                        break;
+                        case 1:
+                            car.dmgBack += dot;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    
+};
+
+Circle.prototype.collideObstacle = function (that) {
+    // Immediatly return if it's not a hitbox. 
+    if (that.type !== "rect") return;
+    
+    // Find the worldNorm and Overlap
+    var hit = that.collideCircle(this.pos, this.radius);
+    
+    // Hitting up on the car
+    if (hit) {
+        // Push out of the hitbox
+        this.pos.add(hit.worldNorm.clone().mult(hit.overlap));
+        
+        // Find how hard it was hit
+        var dot = this.vel.dot(hit.worldNorm);
+        
+        // If it was hit hard enough
+        if (dot < 0) {
+            // Bounce off
+            this.vel.sub(hit.worldNorm.clone().mult((1 + this.bounce) * dot));
+        }
+    }
+};
+
+Circle.prototype.collideCircle = function (other) {
+    // Circles again. You've seen this before
+    var diff = this.pos.clone().sub(other.pos);
+    var distance = diff.mag();
+    
+    var minDist = this.radius + other.radius;
+    
+    // If in(sigh)d
+    if (distance < minDist && distance > 0) {
+        // WHY CAN'T YOU JUST BE NORMAL!
+        var norm = diff.clone().norm();
+        
+        // o v e r  l a p 
+        var overlap = minDist - distance;
+        
+        // Push BOTH out 50/50. Because they should both have the same weight
+        this.pos.add(norm.clone().mult(overlap * 0.5));
+        other.pos.sub(norm.clone().mult(overlap * 0.5));
+        
+        // Relative velocity again
+        var relativeVel = this.vel.clone().sub(other.vel);
+        
+        // YOu should know by now that dot mean "how hard it was hit" usually in negative numbers
+        var dot = relativeVel.dot(norm);
+        
+        // If hit hard enough...
+        if (dot < 0) {
+            // If we have the same mass, bounce equally
+            if (other.mass < 1) {
+                this.vel.add((norm.clone().mult((1 + this.bounce) * dot)).mult(0.5));
+                other.vel.sub((norm.clone().mult((1 + this.bounce) * dot)).mult(0.5)); 
+                // He must be bigger :'( I brley push him out
+                } else {
+                    this.vel.sub(norm.clone().mult((1 + this.bounce) * dot));
+                    // If he's not TOO big, push him around a bit
+                    if (other.mass < 10) other.vel.add(norm.clone().mult(dot * 0.05));
+                    
+            }
+        }
+    }
+    
+};
+
+
+
+function Tree (config) {
+    config = config || {};
+    Circle.call(this, config);
+    
+    // Puny little thing
+    this.mass = 1;
+}
+
+// Who constructed a Tree?
+Tree.constructor = Tree;
+Tree.prototype = Object.create(Circle.prototype);
+
+Tree.prototype.draw = function () {
+    noStroke();
+    fill(7, 115, 14);
+    circle(this.pos.x, this.pos.y, this.radius);
+    /*
+    if (this.img) {
+        tiltedImage(this.img, this.pos.x, this.pos.y, this.bumperOffset * 2, this.width, this.angle);
+    }
+    */
+};
+
+
+function Lampost (config) {
+    config = config || {};
+    Circle.call(this, config);
+    
+    // Not very puny
+    this.mass = 10;
+}
+Lampost.constructor = Lampost;
+Lampost.prototype = Object.create(Circle.prototype);
+
+Lampost.prototype.draw = function () {
+    noStroke();
+    fill(0, 0, 0);
+    circle(this.pos.x, this.pos.y, this.radius);
+    
+    /*
+    if (this.img) {
+        tiltedImage(this.img, this.pos.x, this.pos.y, this.bumperOffset * 2, this.width, this.angle);
+    }
+    */
+};
+
+// } Cones, trees, and other circular hitboxes
+
+// {
+
+const cellSize = 150;
+
+
+var worldMinX = -3500;
+var worldMinY = -1500;
+var worldMaxX = 11000;
+var worldMaxY = 4000;
+
+// Calculate grid dimensions
+const gridWidth = Math.ceil((worldMaxX - worldMinX) / cellSize);
+const gridHeight = Math.ceil((worldMaxY - worldMinY) / cellSize);
+
+var grid = [];
+
+// Populate grid with empty arrays: waiting for objects
+for (var i = 0; i < gridWidth; i ++) {
+    grid[i] = [];
+    for (var j = 0; j < gridHeight; j ++) {
+        grid[i][j] = [];
+    }
+}
+
+// Helper function to get grid coordinates safely
+function getGridCoords(x, y) {
+    // Object of stuff
+    let gx = Math.floor((x - worldMinX) / cellSize);
+    let gy = Math.floor((y - worldMinY) / cellSize);
+    
+    // Safety check
+    if (gx < 0 || gx >= gridWidth || gy < 0 || gy >= gridHeight) {
+        return null; // Object is outside the tracked world
+    }
+    
+    return { x: gx, y: gy };
+}
+
+
+// } Spatial Partioning (this line means mine. you stay on your side)
+
+// {
+
+var obstacles = [
+    new Obstacle({ pos: IV(200, 200), size: IV(160, 60), angle: 35 }),
+    new Obstacle({ pos: IV(0, 200), size: IV(50, 50), angle: 95, type: "mailbox" }),
+    new Road({ pos: IV(500, 100), size: IV(160, 60), angle: 35 }),
+    new Road({ pos: IV(400, 300), size: IV(160, 60), angle: -35, type: "gravel", friction: 0.98}),
+    new Road({ pos: IV(800, 200), size: IV(360, 360), angle: 0, type: "grass", friction: 0.95}),
+    new Sidewalk({ pos: IV(100, -300), size: IV(160, 60), angle: -65}),
+    new House({ pos: IV(-500, -100), size: IV(100, 100), angle: 0}),
+    new House({ pos: IV(500, -100), size: IV(100, 100), angle: 0}),
+    new House({ pos: IV(1000, 400), size: IV(100, 100), angle: 0}),
+    new House({ pos: IV(-1000, -1000), size: IV(100, 100), angle: 50}),
+    new House({ pos: IV(-3000, 3000), size: IV(100, 100), angle: 50}),
+];
+
+// Add houses in random spots (take out later)
+for (var i = 0; i < 100; i ++) {
+    obstacles.push(new House({ pos: IV(random(500, 10000), random(500, 10000)), size: IV(100, 100), angle: random(360) }) );
+}
+
+
+// Find all of the obstacles and put them in the bin
+for (var i = 0; i < obstacles.length; i++) {
+    var obs = obstacles[i];
+    let coords = getGridCoords(obs.pos.x, obs.pos.y);
+    
+    if (coords) {
+        grid[coords.x][coords.y].push(obs);
+    }
+}
+
+var circles = [ 
+    new Circle({ pos: IV(300, 120), radius: 8 }), 
+    new Tree({ pos: IV(200, 120), radius: 18 }), 
+    new Lampost({ pos: IV(-200, -120), radius: 18 }),
+]; 
+
+
+// Santa baby (oh, the Christmas Carol memories)
+var Santa = new Car();
+
+// } It's a big (deal) world
+
+// {
+
+function findSanta (santa) {
+    // Build a list of object close to Santa
+    var list = [];
+    
+    // Find where in the "grid" santa is
+    let coords = getGridCoords(santa.pos.x, santa.pos.y);
+    var gridX = coords.x;
+    var gridY = coords.y;
+    
+    // Find the objects in the adjacent grids 
+    for (var i = gridX - 2; i <= gridX + 2; i ++) {
+        for (var j = gridY - 2; j <= gridY + 2; j ++) {
+            if (i >= 0 && i < grid.length && j >= 0 && j < grid[0].length && grid[i] && grid[i][j]) {
+                
+                var cell = grid[i][j];
+                for (var k = 0; k < cell.length; k++) {
+                    list.push(cell[k]); // Pushing an object
+                }
+            }
+        }
+    }
+    return list;
+}
+
+
+// } Santa locator (GPS 2.0) 
+
+// {
+
+var currentHouseIndex = 0;
+function findHouse (car, level) {
+    var possibilities = [];
+    
+    for (var i in obstacles) {
+        // If not a house, pretty much ignore and move on
+        if (!obstacles[i].takesPresents) continue;
+        
+        // Make an array of possible houses (that havn't had deliveries)
+        
+        // If it's too close, don't put in the array
+        if (dist(car.pos.x, car.pos.y, obstacles[i].pos.x, obstacles[i].pos.y) > 800) {
+            if (!obstacles[i].alreadyDelivered) {
+                possibilities.push(obstacles[i]);
+            }
+             possibilities[possibilities.length - 1].indexForHouses = i;
+        }
+       
+    }
+    // Find where each house is relative to the car and assign how far away it should be based on the level
+    
+    // Break immeditatly if no houses left
+    if (possibilities.length < 1) return;
+    
+    // Assign each houses a distance away from car
+    for (var i = 0; i < possibilities.length; i ++ ) {
+        var p = possibilities[i];
+         p.distanceAway = dist(car.pos.x, car.pos.y, p.pos.x, p.pos.y);
+        
+        // Make sure everybody is un-Chosen
+        p.isChosen = false;
+    }
+    
+    // Sort them by how far away they are (last index = closest)
+    possibilities.sort(function(a, b) {
+        return a.distanceAway - b.distanceAway;
+        // If only I could use arrow functions in Khan...
+    });
+    
+    // Basically, take all houses out of 2D space and put them in a 1D line.
+    
+    
+    // Depending on the level, pick out a house
+    
+    // Square the level
+    level *= level;
+    
+    // Add some randomness
+    level += Math.floor(Math.random() * 5);
+    
+    // Keep it in bounds
+    level = constrain(level, 0, possibilities.length - 1);
+    
+    
+    // Find the Chosen One (no, it's not Frodo)
+    possibilities[level].isChosen = true;
+    currentHouseIndex = possibilities[level].indexForHouses;
+}
+
+findHouse(Santa, 1);
+
+// } Find a house helper (now 30% off!)
+
+// {
+
+var optim = {
+    collisions: false,
+    
+};
+
+
+// } Optimization
+
+// {
+
+function item (x, y, name, img, price, bought, equip, bFunc, eFunc) {
+    pushMatrix();
+    translate(x, y);
+    fill(14, 112, 32);
+    stroke(110, 200, 230);
+    strokeWeight(5);
+    rect(200, 200, 400, 400, 20);
+    fill(255);
+    textSize(50);
+    text(name, 200, 50);
+    textSize(30);
+    text("$" + price, 200, 350);
+    
+    //image(imgs[img], 200, 200);
+    
+    popMatrix();
+    
+    var buy = bought ? "Re-sell" : "Buy";
+    var equ = equip ? "Equipped" : "Equip";
+    var equPressed = false;
+    var buyPressed = false;
+    
+    
+    btn({ x: 80 + x, y: 350 + y, w: 120, h: 70, text: buy,
+    type: 'rectangle', 
+    onClick: function () { bFunc(); buyPressed = true} });
+    btn({ x: 340 + x, y: 350 + y, w: 80, h: 70, text: equ,
+    type: 'circle', 
+    onClick: function () { eFunc(); equPressed = true; } });
+    
+    
+    return { eq: equPressed, buy: buyPressed };
+}
+
+var catalouge = [
+    {
+        name: "Wrangler",
+        img: "wrangler",
+        price: "50",
+        bought: false,
+        equip: false,
+        stats: {
+            speed: 2,
+            offroad: 3,
+            
+        }
+    },
+];
+
+function catalougeIt () {
+    
+    for (var i in catalouge) {
+        var cat = catalouge[i];
+        var x = i * 400;
+        var y = 100;
+        var buyFunc = function () {
+            
+        };
+        var equFunc = function () {
+            
+        };
+        //var it = item(x, y, cat.name, imgs[cat.img], cat.price, cat.bought, cat.equip, buyFunc, equFunc);
+        
+    }
+}
+
+
+// } Shop (Walmart but for cars) [wip]
+
+// {
+
+// Original by @Liam K. Edited by moi
+var Scenes = (function () {
+    var curLoad = 0;
+    var doneLoading = false;
+    
+    // KWC @mkaelin368
+    Object.constructor.prototype.new = (function () {
+        var obj = Object.create(this.prototype);
+        this.apply(obj, arguments);
+        return obj;
+    });
+        
+    // Daniel @dkareh
+    (function () {
+        return this;
+    }) ().LoopProtector.prototype.leave = function () {};
+    
+    return({
+        load: function () {
+            // Modified from @OOPS Studios
+            if (curLoad < Object.keys(imgs).length) {
+    
+                // Reset Defaults
+                background(255, 0);
+                noStroke();
+    
+                // Cache the image object
+                var img = imgs[Object.keys(imgs)[curLoad]];
+                pushMatrix();
+                pushStyle();
+                // Draw the image
+                img.d();
+                popStyle();
+                popMatrix();
+                    
+                // Take a snapshot and replace the image object with the actual image
+                imgs[Object.keys(imgs)[curLoad]] = get(0, 0, img.w, img.h);
+                    
+                // Increment to next image
+                curLoad ++;
+                
+                // Switch to the game when done loading
+                if (curLoad === Object.keys(imgs).length) {
+                    // Make sure you see the logo
+                    doneLoading = true;
+                }
+                
+                background(255);
+                tiltedImage(Logo, 300, 300);
+                loading(curLoad, Object.keys(imgs).length);
+                
+            }
+            if (doneLoading && frameCount > 180) {
+                transitions.push(new Transition("game"));
+            }
+	    
+        },
+        game: function () {
+            var list = findSanta(Santa);
+            
+            // NEEDACOMMENT 
+            
+            background(255);
+            Santa.update();
+            camera.startLink();
+            
+            camera.follow(Santa);
+            
+            
+            
+            
+            for (var i = 0; i < list.length; i ++) {
+                var o = list[i];
+                
+                if (dist(o.pos.x, o.pos.y, Santa.pos.x, Santa.pos.y) > o.radius + Santa.entireRadius) continue;
+                
+                
+                // Collide 'em
+                Santa.collideObstacle(o);
+            }
+            
+            for (var i = 0; i < obstacles.length; i ++) {
+                var o = obstacles[i];
+                
+                // If it's not within 800 pixel, don't bother doing anything with it
+                var dx = o.pos.x - Santa.pos.x;
+                var dy = o.pos.y - Santa.pos.y;
+                if ( dx*dx + dy*dy > 640000) continue;
+                
+                o.draw();
+            }
+            
+            for (var i = 0; i < circles.length; i ++) {
+                var c = circles[i];
+                
+                
+                c.update();
+                c.draw();
+                
+                for (var k = 0; k < list.length; k ++) {
+                    var o = list[k];
+                    c.collideObstacle(o);
+                }
+                for (var j = i + 1; j < circles.length; j ++) {
+                    c.collideCircle(circles[j]);
+                }
+                
+                c.collideCar(Santa);
+            }
+            Santa.draw();
+            
+            
+            if (currentHouseIndex !== undefined && obstacles[currentHouseIndex]) {
+                obstacles[currentHouseIndex].trackHouse(Santa);
+            } else {
+                println("No house: Err");
+            }
+            
+            camera.endLink();
+            
+            Santa.showStats();
+            
+            catalougeIt();
+        },
+    });
+    
+})();
+
+// } Scenes
+
+// {
+
+draw = function() {
+    
+    // Run scenes
+    Scenes[scene]();
+    
+    // Push Santa's buttons
+    for(let i = buttons.length - 1; i >= 0; i --) {
+       buttons[i].display();
+    }
+    
+    // um, idk what joke to use
+    for(let i = transitions.length - 1; i >= 0; i --) {
+        transitions[i].run();
+        if(transitions[i].dead){
+            transitions.splice(i, 1);
+        }
+    }
+    
+    // idk any good jokes. Sue me
+    click = false;
+};
+
+// } Draw (a card)
+
+// {
+
+mouseReleased = function () {
+    click = true;
+}
+keyPressed = function () {
+    keys[key.toString().toLowerCase()] = keys[keyCode] = true;
+};
+keyReleased = function () {
+    keys[key.toString().toLowerCase()] = keys[keyCode] = false;
+};
+
+
+// } Keys and mouse (squeek)
+
+
+
+
+
+
+
